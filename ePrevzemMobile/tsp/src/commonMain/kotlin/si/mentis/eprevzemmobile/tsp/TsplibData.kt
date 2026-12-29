@@ -63,6 +63,11 @@ internal class TsplibData private constructor(
         /** Each city has three numbers: its number in the file, x and y. */
         private fun readCoordinates(sections: Map<String, List<String>>, dimension: Int): List<TSP.City> {
             val numbers = readNumbers(sections, "NODE_COORD_SECTION", 3L * dimension)
+            for (index in 0 until dimension) {
+                require(numbers[3 * index] == index + 1.0) {
+                    "NODE_COORD_SECTION must number the cities 1, 2, 3, ..., but city ${index + 1} has another number"
+                }
+            }
             return List(dimension) { TSP.City(it, x = numbers[3 * it + 1], y = numbers[3 * it + 2]) }
         }
 

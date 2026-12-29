@@ -77,6 +77,7 @@ class TSPTest {
         assertRejected("NODE_COORD_SECTION", coordinates.replace("DIMENSION: 2", "DIMENSION: 3"))
         assertRejected("EDGE_WEIGHT_SECTION", matrix.replace("DIMENSION: 2", "DIMENSION: 3"))
         assertRejected("NODE_COORD_SECTION", coordinates.replace("3 0", "x 0"))
+        assertRejected("NODE_COORD_SECTION", coordinates.replace("2 3 0", "1 3 0"))
         assertRejected("DIMENSION", "")
     }
 
