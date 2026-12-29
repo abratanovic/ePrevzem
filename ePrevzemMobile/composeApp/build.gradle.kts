@@ -85,6 +85,7 @@ kotlin {
             implementation(libs.osmdroid.android)
         }
         commonMain.dependencies {
+            implementation(projects.tsp)
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)
             implementation(libs.compose.material3)

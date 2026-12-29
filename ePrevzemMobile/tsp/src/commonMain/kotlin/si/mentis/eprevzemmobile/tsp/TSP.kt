@@ -1,13 +1,24 @@
 package si.mentis.eprevzemmobile.tsp
 
 /**
- * A travelling salesman problem read from TSPLIB [text]. Every evaluated tour
- * counts toward [maxEvaluations] (maxFes).
+ * A travelling salesman problem. Every evaluated tour counts toward
+ * [maxEvaluations] (maxFes). `weights[from][to]` may differ per direction.
  */
-class TSP(text: String, val maxEvaluations: Int) {
+class TSP private constructor(
+    val cities: List<City>,
+    private val weights: Array<DoubleArray>,
+    val maxEvaluations: Int,
+) {
+    /** Reads a problem from TSPLIB [text]. */
+    constructor(text: String, maxEvaluations: Int) : this(TsplibData.parse(text), maxEvaluations)
 
-    /** [index] is the position in the file, counted from 0. Matrix problems have no coordinates. */
-    class City(val index: Int, val x: Double? = null, val y: Double? = null)
+    private constructor(data: TsplibData, maxEvaluations: Int) : this(data.cities, data.weights, maxEvaluations)
+
+    /**
+     * [index] is the position in this problem, counted from 0, and [originalIndex] the
+     * position in the file; they differ only in a [subset]. Matrix problems have no coordinates.
+     */
+    class City(val index: Int, val x: Double? = null, val y: Double? = null, val originalIndex: Int = index)
 
     /** One solution: the order of visits. The way back to the first city is implied. */
     class Tour(val path: Array<City>, var distance: Double = NOT_EVALUATED) {
@@ -16,17 +27,7 @@ class TSP(text: String, val maxEvaluations: Int) {
         fun clone(): Tour = Tour(path.copyOf(), distance)
     }
 
-    /** `weights[from][to]`; the two directions may differ. */
-    private val weights: Array<DoubleArray>
-
-    val cities: List<City>
     val numberOfCities: Int get() = cities.size
-
-    init {
-        val data = TsplibData.parse(text)
-        cities = data.cities
-        weights = data.weights
-    }
 
     var numberOfEvaluations: Int = 0
         private set
@@ -36,14 +37,34 @@ class TSP(text: String, val maxEvaluations: Int) {
     /** The start city; it is always first in a tour. */
     private val start: City = cities.first()
 
+    /** Sets the length of [tour] and counts one evaluation. */
     fun evaluate(tour: Tour) {
-        var distance = 0.0
+        tour.distance = length(tour)
+        numberOfEvaluations++
+    }
+
+    /** Length of the round trip, for reporting; does not count as an evaluation. */
+    fun length(tour: Tour): Double {
+        var length = 0.0
         for (index in tour.path.indices) {
             val next = if (index + 1 < tour.path.size) tour.path[index + 1] else start
-            distance += calculateDistance(tour.path[index], next)
+            length += calculateDistance(tour.path[index], next)
         }
-        tour.distance = distance
-        numberOfEvaluations++
+        return length
+    }
+
+    /** A smaller problem with only the cities at [indices], in that order; the first one is the start. */
+    fun subset(indices: List<Int>, maxEvaluations: Int): TSP {
+        require(indices.isNotEmpty()) { "A subset needs at least one city" }
+        require(indices.distinct().size == indices.size) { "A subset must not repeat a city" }
+        require(indices.all { it in cities.indices }) { "A subset contains an unknown city" }
+        val subsetCities = indices.mapIndexed { newIndex, index ->
+            City(newIndex, cities[index].x, cities[index].y, cities[index].originalIndex)
+        }
+        val subsetWeights = Array(indices.size) { from ->
+            DoubleArray(indices.size) { to -> weights[indices[from]][indices[to]] }
+        }
+        return TSP(subsetCities, subsetWeights, maxEvaluations)
     }
 
     /** Random tour: shuffles all cities except the start (Fisher-Yates). */

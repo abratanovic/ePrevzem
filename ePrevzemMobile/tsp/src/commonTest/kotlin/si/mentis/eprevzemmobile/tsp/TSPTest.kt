@@ -80,6 +80,39 @@ class TSPTest {
         assertRejected("DIMENSION", "")
     }
 
+    @Test
+    fun length_is_the_evaluated_distance_but_costs_no_evaluation() {
+        val problem = TSP(matrixProblem("0 1 10", "10 0 1", "1 10 0"), maxEvaluations = 10)
+        val tour = TSP.Tour(problem.cities.toTypedArray())
+
+        assertEquals(3.0, problem.length(tour))
+        assertEquals(0, problem.numberOfEvaluations)
+    }
+
+    @Test
+    fun subset_keeps_the_chosen_order_directed_weights_and_original_cities() {
+        val problem = TSP(matrixProblem("0 1 2 3", "4 0 5 6", "7 8 0 9", "10 11 12 0"), maxEvaluations = 0)
+
+        val subset = problem.subset(listOf(3, 0, 2), maxEvaluations = 5)
+        val tour = TSP.Tour(subset.cities.toTypedArray())
+
+        assertEquals(listOf(0, 1, 2), subset.cities.map { it.index })
+        assertEquals(listOf(3, 0, 2), subset.cities.map { it.originalIndex })
+        assertEquals(10.0 + 2.0 + 9.0, subset.length(tour))
+        assertEquals(5, subset.maxEvaluations)
+        assertEquals(listOf(2, 3), subset.subset(listOf(2, 0), maxEvaluations = 5).cities.map { it.originalIndex })
+        assertEquals(3, subset.generateTour().path.first().originalIndex)
+    }
+
+    @Test
+    fun subset_rejects_empty_repeated_and_unknown_cities() {
+        val problem = TSP(coordinateProblem("0 0", "3 0"), maxEvaluations = 10)
+
+        for (indices in listOf(emptyList(), listOf(1, 1), listOf(0, 2), listOf(-1))) {
+            assertFailsWith<IllegalArgumentException> { problem.subset(indices, maxEvaluations = 10) }
+        }
+    }
+
     private fun assertRejected(cause: String, text: String) {
         val error = assertFailsWith<IllegalArgumentException> { TSP(text, maxEvaluations = 10) }
         assertTrue(cause in error.message.orEmpty(), "expected $cause in: ${error.message}")
