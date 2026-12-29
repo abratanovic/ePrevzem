@@ -1,23 +1,30 @@
 package si.mentis.eprevzemmobile.tsp
 
-import kotlin.math.sqrt
-
 /**
  * A travelling salesman problem read from TSPLIB [text]. Every evaluated tour
  * counts toward [maxEvaluations] (maxFes).
  */
 class TSP(text: String, val maxEvaluations: Int) {
 
-    /** [index] is the position in the file, counted from 0. */
-    class City(val index: Int, val x: Double, val y: Double)
+    /** [index] is the position in the file, counted from 0. Matrix problems have no coordinates. */
+    class City(val index: Int, val x: Double? = null, val y: Double? = null)
 
     /** One solution: the order of visits. The way back to the first city is implied. */
     class Tour(val path: Array<City>, var distance: Double = Double.MAX_VALUE) {
         fun clone(): Tour = Tour(path.copyOf(), distance)
     }
 
-    val cities: List<City> = loadData(text)
+    /** `weights[from][to]`; the two directions may differ. */
+    private val weights: Array<DoubleArray>
+
+    val cities: List<City>
     val numberOfCities: Int get() = cities.size
+
+    init {
+        val data = TsplibData.parse(text)
+        cities = data.cities
+        weights = data.weights
+    }
 
     var numberOfEvaluations: Int = 0
         private set
@@ -47,25 +54,5 @@ class TSP(text: String, val maxEvaluations: Int) {
         return Tour(path)
     }
 
-    /** Euclidean distance rounded to the nearest integer, as TSPLIB defines EUC_2D. */
-    private fun calculateDistance(from: City, to: City): Double {
-        val dx = from.x - to.x
-        val dy = from.y - to.y
-        return (sqrt(dx * dx + dy * dy) + 0.5).toInt().toDouble()
-    }
-
-    private fun loadData(text: String): List<City> =
-        text.lines()
-            .map { it.trim() }
-            .dropWhile { it != "NODE_COORD_SECTION" }
-            .drop(1)
-            .takeWhile { it.isNotEmpty() && it != "EOF" }
-            .mapIndexed { index, line ->
-                val (_, x, y) = line.split(WHITESPACE)
-                City(index, x.toDouble(), y.toDouble())
-            }
-
-    private companion object {
-        val WHITESPACE = Regex("\\s+")
-    }
+    private fun calculateDistance(from: City, to: City): Double = weights[from.index][to.index]
 }
