@@ -49,7 +49,7 @@ Integration tests use Testcontainers Postgres + `WebApplicationFactory` — **ne
 
 ### `ePrevzemMobile/` — Kotlin Multiplatform (Compose)
 
-Single Gradle module `composeApp` targeting Android + iOS (arm64, simulatorArm64). Run from `ePrevzemMobile/`:
+Two Gradle modules: `composeApp` (the app, targeting Android + iOS arm64 and simulatorArm64) and `tsp` (genetic algorithm for route optimization; also runs on a computer). Run from `ePrevzemMobile/`:
 
 ```
 ./gradlew :composeApp:compileCommonMainKotlinMetadata   # fast cross-platform compile check
