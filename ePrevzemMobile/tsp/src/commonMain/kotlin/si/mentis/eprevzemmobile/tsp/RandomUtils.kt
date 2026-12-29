@@ -10,7 +10,7 @@ object RandomUtils {
     private const val MULTIPLIER = 0x5DEECE66DL
     private const val INCREMENT = 0xBL
     private const val STATE_MASK = (1L shl 48) - 1
-    private const val DOUBLE_UNIT = 1.0 / (1L shl 53)
+    private val DOUBLE_UNIT = 1.0 / (1L shl 53)
 
     private var seed = 123L
     private var state = scramble(seed)
