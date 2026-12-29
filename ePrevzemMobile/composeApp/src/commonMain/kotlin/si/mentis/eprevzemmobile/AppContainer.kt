@@ -21,6 +21,8 @@ import si.mentis.eprevzemmobile.data.identity.HttpIdentityVerificationRepository
 import si.mentis.eprevzemmobile.data.identity.IdentityVerificationRepository
 import si.mentis.eprevzemmobile.data.registration.HttpRegistrationRepository
 import si.mentis.eprevzemmobile.data.registration.RegistrationRepository
+import si.mentis.eprevzemmobile.data.route.FakeRouteOptimizer
+import si.mentis.eprevzemmobile.data.route.RouteOptimizer
 import si.mentis.eprevzemmobile.data.security.AuthRepository
 import si.mentis.eprevzemmobile.data.security.HttpAuthRepository
 import si.mentis.eprevzemmobile.data.security.LocalSecurityRepository
@@ -48,4 +50,5 @@ object AppContainer {
     val insertionRepository: InsertionRepository = HttpInsertionRepository(apiClient)
     val identityVerificationRepository: IdentityVerificationRepository =
         HttpIdentityVerificationRepository(apiClient)
+    val routeOptimizer: RouteOptimizer = FakeRouteOptimizer()
 }
