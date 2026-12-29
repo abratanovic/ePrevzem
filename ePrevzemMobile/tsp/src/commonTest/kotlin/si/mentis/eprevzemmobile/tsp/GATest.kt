@@ -148,6 +148,18 @@ class GATest {
         assertEquals(250, problem.numberOfEvaluations)
     }
 
+    @Test
+    fun search_can_be_cancelled_while_no_tour_changes() {
+        // With such a rare mutation most generations have nothing to evaluate.
+        val problem = TSP(scatteredCities(10), maxEvaluations = 25)
+        var checks = 0
+        RandomUtils.setSeed(1)
+
+        GA(20, 0.0, 0.0001).execute(problem, ensureActive = { checks++ })
+
+        assertTrue(checks > 10 * problem.numberOfEvaluations, "only $checks checks")
+    }
+
     private fun solve(vararg coordinates: String): TSP.Tour =
         GA(100, 0.8, 0.1).execute(TSP(coordinateProblem(*coordinates), maxEvaluations = 10))
 

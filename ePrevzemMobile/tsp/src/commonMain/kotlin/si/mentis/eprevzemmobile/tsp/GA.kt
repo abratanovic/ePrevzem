@@ -18,7 +18,7 @@ class GA(private val popSize: Int, private val cr: Double, private val pm: Doubl
     /**
      * Searches until the evaluation budget of [problem] is used up and returns the best tour.
      *
-     * [ensureActive] is called before every evaluation; it cancels the search by throwing.
+     * [ensureActive] is called before every generation and evaluation; it cancels the search by throwing.
      * [onImprovement] receives a copy of each new best tour and the evaluations used so far.
      */
     fun execute(
@@ -53,6 +53,8 @@ class GA(private val popSize: Int, private val cr: Double, private val pm: Doubl
         evaluateChanged(population)
 
         while (problem.hasEvaluationsLeft) {
+            // Also checked here, because a generation without changed tours evaluates nothing.
+            ensureActive()
             val offspring = createOffspring(population)
             offspring.forEach { if (RandomUtils.nextDouble() < pm) swapMutation(it) }
             // Elitism: added after mutation, so the best tour always survives unchanged.
