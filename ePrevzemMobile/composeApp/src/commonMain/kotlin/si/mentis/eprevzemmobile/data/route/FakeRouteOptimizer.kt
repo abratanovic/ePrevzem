@@ -78,6 +78,10 @@ class FakeRouteOptimizer : RouteOptimizer {
             RouteLocation("sample-4", "Celje", "Krekov trg 9", 46.231, 15.260),
             RouteLocation("sample-5", "Idrija", "Vodnikova ulica 1", 46.003, 14.028),
             RouteLocation("sample-6", "Grosuplje", "Partizanska cesta 7", 45.955, 14.659),
+            RouteLocation("sample-7", "Koper", "Kolodvorska cesta 9", 45.546, 13.730),
+            RouteLocation("sample-8", "Murska Sobota", "Trg Zmage 6", 46.662, 16.166),
+            RouteLocation("sample-9", "Novo mesto", "Novi trg 7", 45.802, 15.169),
+            RouteLocation("sample-10", "Postojna", "Ulica 1. maja 2 A", 45.775, 14.214),
         )
     }
 }
