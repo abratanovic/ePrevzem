@@ -106,6 +106,15 @@ class TSPTest {
     }
 
     @Test
+    fun subset_of_a_coordinate_problem_keeps_the_distances() {
+        val problem = TSP(coordinateProblem("9 9", "0 0", "3 0", "3 4"), maxEvaluations = 0)
+
+        val subset = problem.subset(listOf(1, 3, 2), maxEvaluations = 5)
+
+        assertEquals(12.0, subset.length(TSP.Tour(subset.cities.toTypedArray())))
+    }
+
+    @Test
     fun subset_rejects_empty_repeated_and_unknown_cities() {
         val problem = TSP(coordinateProblem("0 0", "3 0"), maxEvaluations = 10)
 

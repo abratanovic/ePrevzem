@@ -1,18 +1,25 @@
 package si.mentis.eprevzemmobile.tsp
 
+import kotlin.math.sqrt
+
 /**
  * A travelling salesman problem. Every evaluated tour counts toward
  * [maxEvaluations] (maxFes). `weights[from][to]` may differ per direction.
  */
 class TSP private constructor(
     val cities: List<City>,
+    private val distanceType: DistanceType,
     private val weights: Array<DoubleArray>,
     val maxEvaluations: Int,
 ) {
     /** Reads a problem from TSPLIB [text]. */
-    constructor(text: String, maxEvaluations: Int) : this(TsplibData.parse(text), maxEvaluations)
+    constructor(text: String, maxEvaluations: Int) : this(loadData(text), maxEvaluations)
 
-    private constructor(data: TsplibData, maxEvaluations: Int) : this(data.cities, data.weights, maxEvaluations)
+    private constructor(data: TsplibData, maxEvaluations: Int) :
+        this(data.cities, data.distanceType, data.weights, maxEvaluations)
+
+    /** EUCLIDEAN is EUC_2D in the file, WEIGHTED is EXPLICIT. */
+    enum class DistanceType { EUCLIDEAN, WEIGHTED }
 
     /**
      * [index] is the position in this problem, counted from 0, and [originalIndex] the
@@ -61,10 +68,13 @@ class TSP private constructor(
         val subsetCities = indices.mapIndexed { newIndex, index ->
             City(newIndex, cities[index].x, cities[index].y, cities[index].originalIndex)
         }
-        val subsetWeights = Array(indices.size) { from ->
-            DoubleArray(indices.size) { to -> weights[indices[from]][indices[to]] }
+        val subsetWeights = when (distanceType) {
+            DistanceType.EUCLIDEAN -> weights
+            DistanceType.WEIGHTED -> Array(indices.size) { from ->
+                DoubleArray(indices.size) { to -> weights[indices[from]][indices[to]] }
+            }
         }
-        return TSP(subsetCities, subsetWeights, maxEvaluations)
+        return TSP(subsetCities, distanceType, subsetWeights, maxEvaluations)
     }
 
     /** Random tour: shuffles all cities except the start (Fisher-Yates). */
@@ -79,10 +89,23 @@ class TSP private constructor(
         return Tour(path)
     }
 
-    private fun calculateDistance(from: City, to: City): Double = weights[from.index][to.index]
+    private fun calculateDistance(from: City, to: City): Double = when (distanceType) {
+        DistanceType.EUCLIDEAN -> euclideanDistance(from, to)
+        DistanceType.WEIGHTED -> weights[from.index][to.index]
+    }
+
+    /** Euclidean distance rounded to the nearest integer, as TSPLIB defines EUC_2D. */
+    private fun euclideanDistance(from: City, to: City): Double {
+        val dx = from.x!! - to.x!!
+        val dy = from.y!! - to.y!!
+        return (sqrt(dx * dx + dy * dy) + 0.5).toInt().toDouble()
+    }
 
     companion object {
         /** Distance of a new or changed tour whose length is not known yet. */
         const val NOT_EVALUATED = Double.MAX_VALUE
+
+        /** Reads the cities and the distance type, and for EXPLICIT also the weights. */
+        private fun loadData(text: String): TsplibData = TsplibData.parse(text)
     }
 }

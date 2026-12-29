@@ -1,7 +1,5 @@
 package si.mentis.eprevzemmobile.tsp
 
-import kotlin.math.sqrt
-
 /**
  * Reads the parts of TSPLIB that the project needs: EUC_2D coordinates and
  * EXPLICIT weights in a FULL_MATRIX. Anything else is rejected with an
@@ -9,6 +7,8 @@ import kotlin.math.sqrt
  */
 internal class TsplibData private constructor(
     val cities: List<TSP.City>,
+    val distanceType: TSP.DistanceType,
+    /** Empty for a problem with coordinates. */
     val weights: Array<DoubleArray>,
 ) {
     companion object {
@@ -26,10 +26,11 @@ internal class TsplibData private constructor(
 
             if (headers["EDGE_WEIGHT_TYPE"] == "EUC_2D") {
                 val cities = readCoordinates(sections, dimension)
-                return TsplibData(cities, euclideanWeights(cities))
+                return TsplibData(cities, TSP.DistanceType.EUCLIDEAN, weights = emptyArray())
             }
             requireValue(headers, "EDGE_WEIGHT_FORMAT", "FULL_MATRIX")
-            return TsplibData(List(dimension) { TSP.City(it) }, readMatrix(sections, dimension))
+            val cities = List(dimension) { TSP.City(it) }
+            return TsplibData(cities, TSP.DistanceType.WEIGHTED, readMatrix(sections, dimension))
         }
 
         /** Splits the file into "KEYWORD : value" headers and the tokens of each section. */
@@ -87,16 +88,6 @@ internal class TsplibData private constructor(
                 require(number != null && number.isFinite()) { "$name contains '$token', which is not a number" }
                 number
             }
-        }
-
-        private fun euclideanWeights(cities: List<TSP.City>): Array<DoubleArray> =
-            Array(cities.size) { from -> DoubleArray(cities.size) { to -> euclideanDistance(cities[from], cities[to]) } }
-
-        /** Euclidean distance rounded to the nearest integer, as TSPLIB defines EUC_2D. */
-        private fun euclideanDistance(from: TSP.City, to: TSP.City): Double {
-            val dx = from.x!! - to.x!!
-            val dy = from.y!! - to.y!!
-            return (sqrt(dx * dx + dy * dy) + 0.5).toInt().toDouble()
         }
     }
 }
