@@ -11,7 +11,6 @@ import kotlinx.coroutines.test.runTest
 import kotlin.coroutines.ContinuationInterceptor
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
@@ -74,6 +73,8 @@ class GeneticRouteOptimizerTest {
         val all = listOf(a, b, c, d)
         val expected = listOf(
             RouteRejection.NoLocations to rejection(emptyList(), RouteSettings()),
+            RouteRejection.RepeatedLocation to rejection(listOf(a, b, a), RouteSettings()),
+            RouteRejection.UnknownLocation to rejection(listOf(a, location("unknown")), RouteSettings()),
             RouteRejection.PopulationTooSmall to rejection(all, RouteSettings(populationSize = 2)),
             RouteRejection.ProbabilityOutOfRange to rejection(all, RouteSettings(crossoverProbability = -0.1)),
             RouteRejection.NoVariation to
@@ -82,15 +83,6 @@ class GeneticRouteOptimizerTest {
         )
 
         expected.forEach { (reason, actual) -> assertEquals(reason, actual) }
-    }
-
-    @Test
-    fun location_without_matrix_data_fails_and_names_the_location() = runTest {
-        val error = assertFailsWith<IllegalArgumentException> {
-            finalRoute(listOf(a, location("unknown")), RouteGoal.Distance)
-        }
-
-        assertTrue("unknown" in error.message.orEmpty())
     }
 
     @Test

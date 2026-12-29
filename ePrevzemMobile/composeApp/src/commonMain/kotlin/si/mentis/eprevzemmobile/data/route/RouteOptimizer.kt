@@ -44,6 +44,12 @@ data class OptimizedRoute(
 enum class RouteRejection {
     NoLocations,
 
+    /** The same location is selected more than once. */
+    RepeatedLocation,
+
+    /** There are no distances and times for a selected location. */
+    UnknownLocation,
+
     /** Fewer than 3 individuals: two different parents cannot always be selected. */
     PopulationTooSmall,
 
@@ -81,6 +87,7 @@ interface RouteOptimizer {
 /** Returns why the input cannot be searched, or null if it is valid. */
 internal fun rejectionFor(locations: List<RouteLocation>, settings: RouteSettings): RouteRejection? = when {
     locations.isEmpty() -> RouteRejection.NoLocations
+    locations.distinctBy { it.id }.size < locations.size -> RouteRejection.RepeatedLocation
     settings.populationSize < 3 -> RouteRejection.PopulationTooSmall
     settings.crossoverProbability !in 0.0..1.0 -> RouteRejection.ProbabilityOutOfRange
     settings.mutationProbability !in 0.0..1.0 -> RouteRejection.ProbabilityOutOfRange

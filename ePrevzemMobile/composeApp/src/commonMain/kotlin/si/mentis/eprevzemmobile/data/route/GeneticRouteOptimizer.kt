@@ -17,9 +17,8 @@ import si.mentis.eprevzemmobile.tsp.TSP
 /**
  * Finds the route with the genetic algorithm from the tsp module.
  *
- * Every selected location must be in the matrices of [matrixSource]; otherwise
- * the flow fails with an [IllegalArgumentException]. A fixed [seed] makes a
- * search repeatable; without it every search takes a new seed from the time.
+ * The matrices of [matrixSource] supply distances and times. A fixed [seed] makes
+ * a search repeatable; without it every search takes a new seed from the time.
  */
 class GeneticRouteOptimizer(
     private val matrixSource: RouteMatrixSource,
@@ -39,7 +38,12 @@ class GeneticRouteOptimizer(
         }
 
         val matrices = matrixSource.load()
-        val indices = locations.map { matrices.indexOf(it) }
+        val indices = locations.map { matrices.locationIds.indexOf(it.id) }
+        if (-1 in indices) {
+            send(RouteUpdate.Rejected(RouteRejection.UnknownLocation))
+            return@channelFlow
+        }
+
         val maxEvaluations = settings.evaluationsFor(locations.size)
         // Both problems hold the same cities in the same order, so a tour of one is a tour of the other.
         val distances = matrices.distances.subset(indices, maxEvaluations)
@@ -63,12 +67,6 @@ class GeneticRouteOptimizer(
         }
         send(RouteUpdate.Finished(routeOf(best)))
     }.buffer(Channel.UNLIMITED).flowOn(dispatcher)
-
-    private fun RouteMatrices.indexOf(location: RouteLocation): Int {
-        val index = locationIds.indexOf(location.id)
-        require(index >= 0) { "No distances and times for location ${location.id}" }
-        return index
-    }
 
     private companion object {
         /** RandomUtils is shared by the whole app, so only one search may use it at a time. */

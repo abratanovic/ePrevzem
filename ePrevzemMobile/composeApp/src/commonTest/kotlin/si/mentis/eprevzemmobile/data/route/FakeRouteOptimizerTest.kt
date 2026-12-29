@@ -45,6 +45,7 @@ class FakeRouteOptimizerTest {
     @Test
     fun invalid_input_is_rejected_with_a_reason() = runTest {
         assertEquals(RouteRejection.NoLocations, rejection(emptyList(), RouteSettings()))
+        assertEquals(RouteRejection.RepeatedLocation, rejection(locations + locations.first(), RouteSettings()))
         assertEquals(RouteRejection.PopulationTooSmall, rejection(locations, RouteSettings(populationSize = 2)))
         assertEquals(
             RouteRejection.ProbabilityOutOfRange,
