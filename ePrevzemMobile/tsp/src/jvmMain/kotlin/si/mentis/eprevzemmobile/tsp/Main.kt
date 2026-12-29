@@ -9,9 +9,12 @@ fun loadProblem(name: String): TSP {
     return TSP(text, maxEvaluations = 1000 * cityCount)
 }
 
+/** Solves eil101 with the required settings and the default seed. */
 fun main() {
-    val problem = loadProblem("eil101")
-    val tour = problem.generateTour()
-    problem.evaluate(tour)
-    println("eil101: ${problem.numberOfCities} cities, random tour ${tour.distance}, seed ${RandomUtils.getSeed()}")
+    val best = GA(popSize = 100, cr = 0.8, pm = 0.1).execute(
+        loadProblem("eil101"),
+        onImprovement = { tour, evaluationCount -> println("$evaluationCount: ${tour.distance}") },
+    )
+    println("eil101: best tour ${best.distance}, seed ${RandomUtils.getSeed()}")
+    println(best.path.joinToString(" ") { "${it.index + 1}" })
 }

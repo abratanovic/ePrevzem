@@ -10,7 +10,9 @@ class TSP(text: String, val maxEvaluations: Int) {
     class City(val index: Int, val x: Double? = null, val y: Double? = null)
 
     /** One solution: the order of visits. The way back to the first city is implied. */
-    class Tour(val path: Array<City>, var distance: Double = Double.MAX_VALUE) {
+    class Tour(val path: Array<City>, var distance: Double = NOT_EVALUATED) {
+        val isEvaluated: Boolean get() = distance != NOT_EVALUATED
+
         fun clone(): Tour = Tour(path.copyOf(), distance)
     }
 
@@ -28,6 +30,8 @@ class TSP(text: String, val maxEvaluations: Int) {
 
     var numberOfEvaluations: Int = 0
         private set
+
+    val hasEvaluationsLeft: Boolean get() = numberOfEvaluations < maxEvaluations
 
     /** The start city; it is always first in a tour. */
     private val start: City = cities.first()
@@ -55,4 +59,9 @@ class TSP(text: String, val maxEvaluations: Int) {
     }
 
     private fun calculateDistance(from: City, to: City): Double = weights[from.index][to.index]
+
+    companion object {
+        /** Distance of a new or changed tour whose length is not known yet. */
+        const val NOT_EVALUATED = Double.MAX_VALUE
+    }
 }
