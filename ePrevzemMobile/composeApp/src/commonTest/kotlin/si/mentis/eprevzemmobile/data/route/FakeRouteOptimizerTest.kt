@@ -63,8 +63,8 @@ class FakeRouteOptimizerTest {
     }
 
     @Test
-    fun default_budget_is_1000_evaluations_per_location() {
-        assertEquals(29_000, RouteSettings().evaluationsFor(29))
+    fun default_budget_is_5000_evaluations_per_location() {
+        assertEquals(145_000, RouteSettings().evaluationsFor(29))
         assertEquals(500, RouteSettings(maxEvaluations = 500).evaluationsFor(29))
     }
 

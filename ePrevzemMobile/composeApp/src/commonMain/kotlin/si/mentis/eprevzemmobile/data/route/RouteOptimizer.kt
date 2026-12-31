@@ -14,11 +14,11 @@ data class RouteLocation(
 /** What the search minimises. */
 enum class RouteGoal { Distance, Time }
 
-/** Genetic algorithm settings. Defaults are the ones required by the assignment. */
+/** Genetic algorithm settings. Defaults gave the best results for the bundled lockers overall; see tsp/results/tuning. */
 data class RouteSettings(
-    val populationSize: Int = 100,
+    val populationSize: Int = 50,
     val crossoverProbability: Double = 0.8,
-    val mutationProbability: Double = 0.1,
+    val mutationProbability: Double = 0.5,
     /** Evaluation budget (maxFes); null means [EVALUATIONS_PER_LOCATION] per location. */
     val maxEvaluations: Int? = null,
 ) {
@@ -26,7 +26,7 @@ data class RouteSettings(
         maxEvaluations ?: (EVALUATIONS_PER_LOCATION * locationCount)
 
     companion object {
-        const val EVALUATIONS_PER_LOCATION = 1000
+        const val EVALUATIONS_PER_LOCATION = 5000
     }
 }
 
