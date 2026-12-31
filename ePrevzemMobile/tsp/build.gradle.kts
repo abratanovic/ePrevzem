@@ -35,3 +35,8 @@ kotlin {
         }
     }
 }
+
+// ./gradlew :tsp:runJvmBenchmark writes to results/ in the repository root, the root of the submission zip.
+tasks.named<JavaExec>("runJvmBenchmark") {
+    workingDir = rootDir.parentFile
+}
