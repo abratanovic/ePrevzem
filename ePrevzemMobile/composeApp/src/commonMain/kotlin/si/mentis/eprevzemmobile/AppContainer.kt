@@ -22,6 +22,7 @@ import si.mentis.eprevzemmobile.data.identity.IdentityVerificationRepository
 import si.mentis.eprevzemmobile.data.registration.HttpRegistrationRepository
 import si.mentis.eprevzemmobile.data.registration.RegistrationRepository
 import si.mentis.eprevzemmobile.data.route.GeneticRouteOptimizer
+import si.mentis.eprevzemmobile.data.route.HttpLocationRepository
 import si.mentis.eprevzemmobile.data.route.HttpRoadGeometryRepository
 import si.mentis.eprevzemmobile.data.route.LocalLocationRepository
 import si.mentis.eprevzemmobile.data.route.LocalRouteMatrixSource
@@ -55,8 +56,11 @@ object AppContainer {
     val insertionRepository: InsertionRepository = HttpInsertionRepository(apiClient)
     val identityVerificationRepository: IdentityVerificationRepository =
         HttpIdentityVerificationRepository(apiClient)
-    val locationRepository: LocationRepository = LocalLocationRepository()
-    val routeOptimizer: RouteOptimizer = GeneticRouteOptimizer(LocalRouteMatrixSource(locationRepository))
+    private val bundledLocationRepository = LocalLocationRepository()
+    val locationRepository: LocationRepository = HttpLocationRepository(apiClient, bundledLocationRepository)
+
+    // The matrix rows follow the order of the bundled locations, not of the ones from the server.
+    val routeOptimizer: RouteOptimizer = GeneticRouteOptimizer(LocalRouteMatrixSource(bundledLocationRepository))
     val roadGeometryRepository: RoadGeometryRepository =
         HttpRoadGeometryRepository(ApiClient(baseUrl = "https://router.project-osrm.org"))
 }

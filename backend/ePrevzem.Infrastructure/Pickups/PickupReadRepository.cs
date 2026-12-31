@@ -98,13 +98,18 @@ public sealed class PickupReadRepository : IPickupReadRepository
                 claim.Location.Address,
                 claim.Location.HouseNumber,
                 claim.Location.ZipCode,
-                claim.Location.City
+                claim.Location.City,
+                claim.Location.Latitude,
+                claim.Location.Longitude
             }).ToListAsync(cancellationToken);
 
         return rows.Select(x => new PickupStationOptionResponse(
             x.Id.Value,
             x.SerialNumber,
-            FormatAddress(x.Address, x.HouseNumber, x.ZipCode, x.City))).ToList();
+            FormatAddress(x.Address, x.HouseNumber, x.ZipCode, x.City),
+            x.City,
+            x.Latitude,
+            x.Longitude)).ToList();
     }
 
     public async Task<DashboardStatsResponse> GetDashboardStatsAsync(
