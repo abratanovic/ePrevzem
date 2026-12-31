@@ -19,7 +19,22 @@ Run `matrices.py` again whenever `locations.json` changes, because rows follow t
 
 ## Demo stations
 
-First create a demo organization and its administrator in the web portal, then run:
+The stations are added to the organization of the administrator who logs in.
+Use an existing organization, or create a demo one as the system admin. The web portal has no screen for this:
+
+```
+curl -X POST "$URL/api/admin/auth/login" -H "Content-Type: application/json" \
+  -d '{"username": "...", "password": "..."}'
+curl -X POST "$URL/api/admin/organizations" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"name": "Demo", "taxNumber": "12345678", "registrationNumber": "1234567000", "defaultPickupDurationDays": 7}'
+curl -X POST "$URL/api/admin/org-admins" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{"firstName": "Demo", "lastName": "Admin", "email": "demo@example.test", "organizationId": "..."}'
+```
+
+`TOKEN` is the `accessToken` from the first response and `organizationId` is the `id` from the second.
+The third response has a `temporaryPassword`, which already works for the script.
+
+Then run:
 
 ```
 python3 register_stations.py
