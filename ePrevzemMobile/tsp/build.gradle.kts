@@ -21,6 +21,9 @@ kotlin {
             executable(KotlinCompilation.MAIN_COMPILATION_NAME, "tuning") {
                 mainClass.set("si.mentis.eprevzemmobile.tsp.ParameterTuningKt")
             }
+            executable(KotlinCompilation.MAIN_COMPILATION_NAME, "benchmark") {
+                mainClass.set("si.mentis.eprevzemmobile.tsp.BenchmarkKt")
+            }
         }
     }
     iosArm64()

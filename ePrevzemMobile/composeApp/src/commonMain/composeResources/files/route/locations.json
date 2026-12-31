@@ -1,0 +1,1010 @@
+[
+  {
+    "id": "1",
+    "name": "Ajdovščina",
+    "address": "Goriška cesta 24",
+    "postCode": "5270",
+    "latitude": 45.887373,
+    "longitude": 13.9030233
+  },
+  {
+    "id": "2",
+    "name": "Benedikt",
+    "address": "Čolnikov trg 9",
+    "postCode": "2234",
+    "latitude": 46.6069862,
+    "longitude": 15.8914419
+  },
+  {
+    "id": "3",
+    "name": "Bled",
+    "address": "Ljubljanska cesta 10",
+    "postCode": "4260",
+    "latitude": 46.3673756,
+    "longitude": 14.111165
+  },
+  {
+    "id": "4",
+    "name": "Bohinjska Bistrica",
+    "address": "Trg svobode 2 C",
+    "postCode": "4264",
+    "latitude": 46.2722661,
+    "longitude": 13.9529935
+  },
+  {
+    "id": "5",
+    "name": "Borovnica",
+    "address": "Molkov trg 12",
+    "postCode": "1353",
+    "latitude": 45.9194863,
+    "longitude": 14.3657132
+  },
+  {
+    "id": "6",
+    "name": "Bresternica",
+    "address": "Obrobna ulica 1",
+    "postCode": "2354",
+    "latitude": 46.5671218,
+    "longitude": 15.5783518
+  },
+  {
+    "id": "7",
+    "name": "Brezovica pri Ljubljani",
+    "address": "Podpeška cesta 20",
+    "postCode": "1351",
+    "latitude": 46.0204445,
+    "longitude": 14.4157124
+  },
+  {
+    "id": "8",
+    "name": "Brežice",
+    "address": "Ulica stare pravde 34",
+    "postCode": "8250",
+    "latitude": 45.9048635,
+    "longitude": 15.5933083
+  },
+  {
+    "id": "9",
+    "name": "Celje",
+    "address": "Krekov trg 9",
+    "postCode": "3101",
+    "latitude": 46.2293374,
+    "longitude": 15.2674189
+  },
+  {
+    "id": "10",
+    "name": "Črenšovci",
+    "address": "Ulica Prekmurske čete 14",
+    "postCode": "9232",
+    "latitude": 46.5691978,
+    "longitude": 16.2935864
+  },
+  {
+    "id": "11",
+    "name": "Črna na Koroškem",
+    "address": "Center 16",
+    "postCode": "2393",
+    "latitude": 46.4708796,
+    "longitude": 14.8504998
+  },
+  {
+    "id": "12",
+    "name": "Črnomelj",
+    "address": "Kolodvorska cesta 30 A",
+    "postCode": "8340",
+    "latitude": 45.5747277,
+    "longitude": 15.1904715
+  },
+  {
+    "id": "13",
+    "name": "Dob",
+    "address": "Krtina 144",
+    "postCode": "1233",
+    "latitude": 46.1524706,
+    "longitude": 14.6512476
+  },
+  {
+    "id": "14",
+    "name": "Dobova",
+    "address": "Ulica bratov Gerjovičev 52",
+    "postCode": "8257",
+    "latitude": 45.895055,
+    "longitude": 15.6600785
+  },
+  {
+    "id": "15",
+    "name": "Dravograd",
+    "address": "Trg 4. julija 1",
+    "postCode": "2370",
+    "latitude": 46.5892544,
+    "longitude": 15.0241287
+  },
+  {
+    "id": "16",
+    "name": "Gorišnica",
+    "address": "Gorišnica 79",
+    "postCode": "2272",
+    "latitude": 46.4085536,
+    "longitude": 16.0126793
+  },
+  {
+    "id": "17",
+    "name": "Gornja Radgona",
+    "address": "Cesta na Stadion 1",
+    "postCode": "9250",
+    "latitude": 46.6750895,
+    "longitude": 15.9940432
+  },
+  {
+    "id": "18",
+    "name": "Gornji Grad",
+    "address": "Podsmrečje 20",
+    "postCode": "3342",
+    "latitude": 46.2935389,
+    "longitude": 14.804586
+  },
+  {
+    "id": "19",
+    "name": "Gornji Grad",
+    "address": "Attemsov trg 8",
+    "postCode": "3342",
+    "latitude": 46.295937,
+    "longitude": 14.8048097
+  },
+  {
+    "id": "20",
+    "name": "Grosuplje",
+    "address": "Partizanska cesta 7",
+    "postCode": "1290",
+    "latitude": 45.9562273,
+    "longitude": 14.6580297
+  },
+  {
+    "id": "21",
+    "name": "Idrija",
+    "address": "Vodnikova ulica 1",
+    "postCode": "5280",
+    "latitude": 46.001312,
+    "longitude": 14.0261357
+  },
+  {
+    "id": "22",
+    "name": "Ivančna Gorica",
+    "address": "Ploščad Osvobodilne fronte 4",
+    "postCode": "1295",
+    "latitude": 45.938342,
+    "longitude": 14.805898
+  },
+  {
+    "id": "23",
+    "name": "Ivanjkovci",
+    "address": "Ivanjkovci 9 B",
+    "postCode": "2259",
+    "latitude": 46.4623515,
+    "longitude": 16.157242
+  },
+  {
+    "id": "24",
+    "name": "Izola/Isola",
+    "address": "Cankarjev drevored 1",
+    "postCode": "6310",
+    "latitude": 45.5370229,
+    "longitude": 13.6607187
+  },
+  {
+    "id": "25",
+    "name": "Jesenice",
+    "address": "Cesta Cirila Tavčarja 8",
+    "postCode": "4271",
+    "latitude": 46.4395689,
+    "longitude": 14.0431206
+  },
+  {
+    "id": "26",
+    "name": "Jesenice na Dolenjskem",
+    "address": "Jesenice 9",
+    "postCode": "8261",
+    "latitude": 45.8595028,
+    "longitude": 15.6895814
+  },
+  {
+    "id": "27",
+    "name": "Kamnica",
+    "address": "Cesta v Rošpoh 18",
+    "postCode": "2351",
+    "latitude": 46.5724963,
+    "longitude": 15.6119732
+  },
+  {
+    "id": "28",
+    "name": "Kamnik",
+    "address": "Ljubljanska cesta 14 A",
+    "postCode": "1241",
+    "latitude": 46.2071865,
+    "longitude": 14.5973052
+  },
+  {
+    "id": "29",
+    "name": "Kidričevo",
+    "address": "Kopališka ulica 2",
+    "postCode": "2325",
+    "latitude": 46.4034285,
+    "longitude": 15.7970277
+  },
+  {
+    "id": "30",
+    "name": "Kobilje",
+    "address": "Kobilje 30",
+    "postCode": "9227",
+    "latitude": 46.6844725,
+    "longitude": 16.3928914
+  },
+  {
+    "id": "31",
+    "name": "Kočevje",
+    "address": "Ljubljanska cesta 23",
+    "postCode": "1330",
+    "latitude": 45.6418397,
+    "longitude": 14.8562166
+  },
+  {
+    "id": "32",
+    "name": "Komenda",
+    "address": "Glavarjeva cesta 39",
+    "postCode": "1218",
+    "latitude": 46.2027348,
+    "longitude": 14.5416019
+  },
+  {
+    "id": "33",
+    "name": "Koper",
+    "address": "Kolodvorska cesta 9",
+    "postCode": "6104",
+    "latitude": 45.540284,
+    "longitude": 13.739026
+  },
+  {
+    "id": "34",
+    "name": "Kranj",
+    "address": "Dražgoška ulica 8",
+    "postCode": "4101",
+    "latitude": 46.2485445,
+    "longitude": 14.3565601
+  },
+  {
+    "id": "35",
+    "name": "Kranj",
+    "address": "Škofjeloška cesta 17",
+    "postCode": "4103",
+    "latitude": 46.2310163,
+    "longitude": 14.3462511
+  },
+  {
+    "id": "36",
+    "name": "Kranj",
+    "address": "Jezerska cesta 41",
+    "postCode": "4104",
+    "latitude": 46.2470523,
+    "longitude": 14.3689011
+  },
+  {
+    "id": "37",
+    "name": "Kranj",
+    "address": "Ulica Lojzeta Hrovata 2",
+    "postCode": "4105",
+    "latitude": 46.2377755,
+    "longitude": 14.3655738
+  },
+  {
+    "id": "38",
+    "name": "Kranjska Gora",
+    "address": "Borovška cesta 92",
+    "postCode": "4280",
+    "latitude": 46.4849658,
+    "longitude": 13.7818807
+  },
+  {
+    "id": "39",
+    "name": "Krško",
+    "address": "Trg Matije Gubca 1",
+    "postCode": "8271",
+    "latitude": 45.957962,
+    "longitude": 15.494348
+  },
+  {
+    "id": "40",
+    "name": "Lenart v Slovenskih goricah",
+    "address": "Partizanska cesta 3",
+    "postCode": "2230",
+    "latitude": 46.5772472,
+    "longitude": 15.8306307
+  },
+  {
+    "id": "41",
+    "name": "Lendava/Lendva",
+    "address": "Trg ljudske pravice 7",
+    "postCode": "9220",
+    "latitude": 46.5617291,
+    "longitude": 16.4549567
+  },
+  {
+    "id": "42",
+    "name": "Lesce",
+    "address": "Alpska cesta 37 B",
+    "postCode": "4248",
+    "latitude": 46.3612772,
+    "longitude": 14.1580546
+  },
+  {
+    "id": "43",
+    "name": "Ljubljana",
+    "address": "Poljanski nasip 30",
+    "postCode": "1104",
+    "latitude": 46.0507279,
+    "longitude": 14.5150894
+  },
+  {
+    "id": "44",
+    "name": "Ljubljana",
+    "address": "Pražakova ulica 3",
+    "postCode": "1106",
+    "latitude": 46.056917,
+    "longitude": 14.506565
+  },
+  {
+    "id": "45",
+    "name": "Ljubljana",
+    "address": "Zaloška cesta 57",
+    "postCode": "1110",
+    "latitude": 46.0563369,
+    "longitude": 14.5347145
+  },
+  {
+    "id": "46",
+    "name": "Ljubljana",
+    "address": "Dunajska cesta 141",
+    "postCode": "1113",
+    "latitude": 46.0801127,
+    "longitude": 14.5123182
+  },
+  {
+    "id": "47",
+    "name": "Ljubljana",
+    "address": "Riharjeva ulica 38",
+    "postCode": "1115",
+    "latitude": 46.0389438,
+    "longitude": 14.4993535
+  },
+  {
+    "id": "48",
+    "name": "Ljubljana",
+    "address": "Vodnikova cesta 235",
+    "postCode": "1117",
+    "latitude": 46.0786089,
+    "longitude": 14.4724589
+  },
+  {
+    "id": "49",
+    "name": "Ljubljana",
+    "address": "Resljeva cesta 14",
+    "postCode": "1124",
+    "latitude": 46.0542376,
+    "longitude": 14.5109359
+  },
+  {
+    "id": "50",
+    "name": "Ljubljana",
+    "address": "Letališka cesta 12",
+    "postCode": "1122",
+    "latitude": 46.0607187,
+    "longitude": 14.54793
+  },
+  {
+    "id": "51",
+    "name": "Ljubljana",
+    "address": "Tacenska cesta 94",
+    "postCode": "1133",
+    "latitude": 46.1133054,
+    "longitude": 14.4622514
+  },
+  {
+    "id": "52",
+    "name": "Ljubljana",
+    "address": "Hrvaška ulica 8",
+    "postCode": "1122",
+    "latitude": 46.0670776,
+    "longitude": 14.545086
+  },
+  {
+    "id": "53",
+    "name": "Ljubljana",
+    "address": "Ob železnici 22",
+    "postCode": "1110",
+    "latitude": 46.0595297,
+    "longitude": 14.5363739
+  },
+  {
+    "id": "54",
+    "name": "Ljubljana",
+    "address": "Hranilniška ulica 1",
+    "postCode": "1116",
+    "latitude": 46.0642475,
+    "longitude": 14.5066497
+  },
+  {
+    "id": "55",
+    "name": "Ljubljana",
+    "address": "Dunajska cesta 145",
+    "postCode": "1113",
+    "latitude": 46.0804402,
+    "longitude": 14.5125086
+  },
+  {
+    "id": "56",
+    "name": "Ljubljana",
+    "address": "Litijska cesta 140",
+    "postCode": "1119",
+    "latitude": 46.0448563,
+    "longitude": 14.5595798
+  },
+  {
+    "id": "57",
+    "name": "Ljubljana",
+    "address": "Tehnološki park 22a",
+    "postCode": "1125",
+    "latitude": 46.0507193,
+    "longitude": 14.4595568
+  },
+  {
+    "id": "58",
+    "name": "Ljubljana",
+    "address": "Tržaška cesta 89",
+    "postCode": "1111",
+    "latitude": 46.0417776,
+    "longitude": 14.477397
+  },
+  {
+    "id": "59",
+    "name": "Ljubljana",
+    "address": "Cesta dveh cesarjev 73",
+    "postCode": "1123",
+    "latitude": 46.0288598,
+    "longitude": 14.4785104
+  },
+  {
+    "id": "60",
+    "name": "Ljubljana",
+    "address": "Cesta dveh cesarjev 71",
+    "postCode": "1123",
+    "latitude": 46.0291651,
+    "longitude": 14.481816
+  },
+  {
+    "id": "61",
+    "name": "Ljubljana - Črnuče",
+    "address": "Dunajska cesta 361",
+    "postCode": "1231",
+    "latitude": 46.1025028,
+    "longitude": 14.5297614
+  },
+  {
+    "id": "62",
+    "name": "Ljubljana - Polje",
+    "address": "Zadobrovška cesta 14",
+    "postCode": "1260",
+    "latitude": 46.0560801,
+    "longitude": 14.5843374
+  },
+  {
+    "id": "63",
+    "name": "Ljubljana - Šentvid",
+    "address": "Prušnikova ulica 2",
+    "postCode": "1210",
+    "latitude": 46.0903389,
+    "longitude": 14.4725194
+  },
+  {
+    "id": "64",
+    "name": "Makole",
+    "address": "Makole 37",
+    "postCode": "2321",
+    "latitude": 46.3173932,
+    "longitude": 15.6667322
+  },
+  {
+    "id": "65",
+    "name": "Malečnik",
+    "address": "Malečnik 56",
+    "postCode": "2229",
+    "latitude": 46.5555939,
+    "longitude": 15.6934876
+  },
+  {
+    "id": "66",
+    "name": "Maribor",
+    "address": "Dominkuševa ulica 4",
+    "postCode": "2116",
+    "latitude": 46.5634501,
+    "longitude": 15.6566462
+  },
+  {
+    "id": "67",
+    "name": "Maribor",
+    "address": "Istrska ulica 49",
+    "postCode": "2104",
+    "latitude": 46.5485063,
+    "longitude": 15.6743287
+  },
+  {
+    "id": "68",
+    "name": "Maribor",
+    "address": "Gosposvetska cesta 83",
+    "postCode": "2101",
+    "latitude": 46.5628753,
+    "longitude": 15.6271889
+  },
+  {
+    "id": "69",
+    "name": "Maribor",
+    "address": "Gosposvetska cesta 84",
+    "postCode": "2101",
+    "latitude": 46.56288,
+    "longitude": 15.6298627
+  },
+  {
+    "id": "70",
+    "name": "Maribor",
+    "address": "Pohorska ulica 21a",
+    "postCode": "2115",
+    "latitude": 46.5383863,
+    "longitude": 15.6048322
+  },
+  {
+    "id": "71",
+    "name": "Maribor",
+    "address": "Prvomajska ulica 35",
+    "postCode": "2105",
+    "latitude": 46.5323996,
+    "longitude": 15.6699547
+  },
+  {
+    "id": "72",
+    "name": "Maribor",
+    "address": "Radvanjska cesta 63",
+    "postCode": "2103",
+    "latitude": 46.5426212,
+    "longitude": 15.6314632
+  },
+  {
+    "id": "73",
+    "name": "Maribor",
+    "address": "Razlagova ulica 3",
+    "postCode": "2116",
+    "latitude": 46.5622267,
+    "longitude": 15.6506669
+  },
+  {
+    "id": "74",
+    "name": "Maribor",
+    "address": "Šarhova ulica 53",
+    "postCode": "2106",
+    "latitude": 46.551051,
+    "longitude": 15.6218246
+  },
+  {
+    "id": "75",
+    "name": "Maribor",
+    "address": "Šarhova ulica 59 A",
+    "postCode": "2106",
+    "latitude": 46.5515457,
+    "longitude": 15.6211586
+  },
+  {
+    "id": "76",
+    "name": "Maribor",
+    "address": "Tyrševa ulica 23",
+    "postCode": "2101",
+    "latitude": 46.5636607,
+    "longitude": 15.6462187
+  },
+  {
+    "id": "77",
+    "name": "Maribor",
+    "address": "Ulica heroja Šlandra 15",
+    "postCode": "2116",
+    "latitude": 46.5587495,
+    "longitude": 15.6540025
+  },
+  {
+    "id": "78",
+    "name": "Mengeš",
+    "address": "Trdinov trg 8 A",
+    "postCode": "1234",
+    "latitude": 46.1628954,
+    "longitude": 14.5684981
+  },
+  {
+    "id": "79",
+    "name": "Metlika",
+    "address": "Naselje Borisa Kidriča 2",
+    "postCode": "8330",
+    "latitude": 45.6449339,
+    "longitude": 15.3167663
+  },
+  {
+    "id": "80",
+    "name": "Mirna",
+    "address": "Cesta na Fužine 3",
+    "postCode": "8233",
+    "latitude": 45.9525402,
+    "longitude": 15.059982
+  },
+  {
+    "id": "81",
+    "name": "Moravče",
+    "address": "Vegova ulica 1",
+    "postCode": "1251",
+    "latitude": 46.1354999,
+    "longitude": 14.7447291
+  },
+  {
+    "id": "82",
+    "name": "Mozirje",
+    "address": "Savinjska cesta 3",
+    "postCode": "3330",
+    "latitude": 46.338826,
+    "longitude": 14.9602217
+  },
+  {
+    "id": "83",
+    "name": "Murska Sobota",
+    "address": "Trg Zmage 6",
+    "postCode": "9101",
+    "latitude": 46.6607392,
+    "longitude": 16.1637724
+  },
+  {
+    "id": "84",
+    "name": "Murska Sobota",
+    "address": "Ulica Štefana Kovača 43",
+    "postCode": "9101",
+    "latitude": 46.6618325,
+    "longitude": 16.1453404
+  },
+  {
+    "id": "85",
+    "name": "Muta",
+    "address": "Glavni trg 31",
+    "postCode": "2366",
+    "latitude": 46.6100036,
+    "longitude": 15.163351
+  },
+  {
+    "id": "86",
+    "name": "Naklo",
+    "address": "Glavna cesta 24",
+    "postCode": "4202",
+    "latitude": 46.272954,
+    "longitude": 14.3156025
+  },
+  {
+    "id": "87",
+    "name": "Nova Gorica",
+    "address": "Kidričeva ulica 19",
+    "postCode": "5101",
+    "latitude": 45.9555289,
+    "longitude": 13.6481202
+  },
+  {
+    "id": "88",
+    "name": "Nova Gorica",
+    "address": "Industrijska cesta 9",
+    "postCode": "5102",
+    "latitude": 45.9539935,
+    "longitude": 13.6740686
+  },
+  {
+    "id": "89",
+    "name": "Novo mesto",
+    "address": "Ulica Slavka Gruma 7",
+    "postCode": "8102",
+    "latitude": 45.7988746,
+    "longitude": 15.1550485
+  },
+  {
+    "id": "90",
+    "name": "Novo mesto",
+    "address": "Novi trg 7",
+    "postCode": "8105",
+    "latitude": 45.8048067,
+    "longitude": 15.1643306
+  },
+  {
+    "id": "91",
+    "name": "Ormož",
+    "address": "Poštna ulica 2",
+    "postCode": "2270",
+    "latitude": 46.4080139,
+    "longitude": 16.1487564
+  },
+  {
+    "id": "92",
+    "name": "Petrovci",
+    "address": "Gornji Petrovci 40 E",
+    "postCode": "9203",
+    "latitude": 46.8030761,
+    "longitude": 16.2176988
+  },
+  {
+    "id": "93",
+    "name": "Polzela",
+    "address": "Malteška cesta 38",
+    "postCode": "3313",
+    "latitude": 46.2807025,
+    "longitude": 15.0763585
+  },
+  {
+    "id": "94",
+    "name": "Postojna",
+    "address": "Ulica 1. maja 2 A",
+    "postCode": "6230",
+    "latitude": 45.7742758,
+    "longitude": 14.2138259
+  },
+  {
+    "id": "95",
+    "name": "Preddvor",
+    "address": "Šiška 1",
+    "postCode": "4205",
+    "latitude": 46.3021696,
+    "longitude": 14.4205164
+  },
+  {
+    "id": "96",
+    "name": "Prevalje",
+    "address": "Trg 32 A",
+    "postCode": "2391",
+    "latitude": 46.5451154,
+    "longitude": 14.9145406
+  },
+  {
+    "id": "97",
+    "name": "Ptuj",
+    "address": "Mariborska Cesta 19",
+    "postCode": "2251",
+    "latitude": 46.4165807,
+    "longitude": 15.8598787
+  },
+  {
+    "id": "98",
+    "name": "Rače",
+    "address": "Ljubljanska cesta 14",
+    "postCode": "2327",
+    "latitude": 46.4534893,
+    "longitude": 15.6747286
+  },
+  {
+    "id": "99",
+    "name": "Radenci",
+    "address": "Panonska cesta 5",
+    "postCode": "9252",
+    "latitude": 46.6425706,
+    "longitude": 16.0393217
+  },
+  {
+    "id": "100",
+    "name": "Ravne na Koroškem",
+    "address": "Trg svobode 19",
+    "postCode": "2390",
+    "latitude": 46.5446127,
+    "longitude": 14.9662542
+  },
+  {
+    "id": "101",
+    "name": "Ribnica",
+    "address": "Kolodvorska ulica 2",
+    "postCode": "1310",
+    "latitude": 45.7403899,
+    "longitude": 14.7272448
+  },
+  {
+    "id": "102",
+    "name": "Selnica ob Dravi",
+    "address": "Slovenski trg 4",
+    "postCode": "2352",
+    "latitude": 46.5514964,
+    "longitude": 15.4930451
+  },
+  {
+    "id": "103",
+    "name": "Sevnica",
+    "address": "Trg svobode 9",
+    "postCode": "8290",
+    "latitude": 46.0097309,
+    "longitude": 15.3029651
+  },
+  {
+    "id": "104",
+    "name": "Sežana",
+    "address": "Partizanska cesta 48 A",
+    "postCode": "6210",
+    "latitude": 45.7075129,
+    "longitude": 13.8684581
+  },
+  {
+    "id": "105",
+    "name": "Slovenj Gradec",
+    "address": "Kidričeva ulica 3a",
+    "postCode": "2380",
+    "latitude": 46.5122991,
+    "longitude": 15.0797784
+  },
+  {
+    "id": "106",
+    "name": "Spodnji Duplek",
+    "address": "Cesta k Dravi 5",
+    "postCode": "2241",
+    "latitude": 46.5002456,
+    "longitude": 15.7498882
+  },
+  {
+    "id": "107",
+    "name": "Šempeter pri Gorici",
+    "address": "Vrtojbenska cesta 19 C",
+    "postCode": "5290",
+    "latitude": 45.9283509,
+    "longitude": 13.6406201
+  },
+  {
+    "id": "108",
+    "name": "Šenčur",
+    "address": "Gasilska cesta 2 A",
+    "postCode": "4208",
+    "latitude": 46.2423541,
+    "longitude": 14.4190613
+  },
+  {
+    "id": "109",
+    "name": "Šentjernej",
+    "address": "Prvomajska cesta 3",
+    "postCode": "8310",
+    "latitude": 45.8439284,
+    "longitude": 15.3388847
+  },
+  {
+    "id": "110",
+    "name": "Šentjur",
+    "address": "Mestni trg 5a",
+    "postCode": "3230",
+    "latitude": 46.216676,
+    "longitude": 15.3946535
+  },
+  {
+    "id": "111",
+    "name": "Škofja Loka",
+    "address": "Kapucinski trg 14",
+    "postCode": "4221",
+    "latitude": 46.1668402,
+    "longitude": 14.3058679
+  },
+  {
+    "id": "112",
+    "name": "Šmarje pri Jelšah",
+    "address": "Aškerčev trg 26",
+    "postCode": "3240",
+    "latitude": 46.2286611,
+    "longitude": 15.5183823
+  },
+  {
+    "id": "113",
+    "name": "Tolmin",
+    "address": "Trg maršala Tita 10",
+    "postCode": "5220",
+    "latitude": 46.1830947,
+    "longitude": 13.7335296
+  },
+  {
+    "id": "114",
+    "name": "Trbovlje",
+    "address": "Trg revolucije 27",
+    "postCode": "1420",
+    "latitude": 46.1481735,
+    "longitude": 15.0419847
+  },
+  {
+    "id": "115",
+    "name": "Trbovlje",
+    "address": "Trg Franca Fakina 4",
+    "postCode": "1422",
+    "latitude": 46.160447,
+    "longitude": 15.0535463
+  },
+  {
+    "id": "116",
+    "name": "Trebnje",
+    "address": "Goliev trg 11",
+    "postCode": "8210",
+    "latitude": 45.9076219,
+    "longitude": 15.0073633
+  },
+  {
+    "id": "117",
+    "name": "Tržič",
+    "address": "Predilniška cesta 10",
+    "postCode": "4290",
+    "latitude": 46.3615225,
+    "longitude": 14.3072243
+  },
+  {
+    "id": "118",
+    "name": "Velenje",
+    "address": "Kidričeva cesta 2a",
+    "postCode": "3320",
+    "latitude": 46.3604993,
+    "longitude": 15.1192728
+  },
+  {
+    "id": "119",
+    "name": "Vrhnika",
+    "address": "Poštna ulica 2",
+    "postCode": "1360",
+    "latitude": 45.9634638,
+    "longitude": 14.2955425
+  },
+  {
+    "id": "120",
+    "name": "Vrhnika",
+    "address": "Tržaška cesta 32",
+    "postCode": "1360",
+    "latitude": 45.9597102,
+    "longitude": 14.2928066
+  },
+  {
+    "id": "121",
+    "name": "Zagorje ob Savi",
+    "address": "Cesta zmage 28",
+    "postCode": "1410",
+    "latitude": 46.1305822,
+    "longitude": 14.996338
+  },
+  {
+    "id": "122",
+    "name": "Zgornja Polskava",
+    "address": "Mariborska ulica 26",
+    "postCode": "2314",
+    "latitude": 46.4263297,
+    "longitude": 15.6112145
+  },
+  {
+    "id": "123",
+    "name": "Žalec",
+    "address": "Ulica heroja Staneta 1",
+    "postCode": "3310",
+    "latitude": 46.2527363,
+    "longitude": 15.1598418
+  },
+  {
+    "id": "124",
+    "name": "Železniki",
+    "address": "Na Kresu 1",
+    "postCode": "4228",
+    "latitude": 46.2257656,
+    "longitude": 14.1687844
+  },
+  {
+    "id": "125",
+    "name": "Žiri",
+    "address": "Trg svobode 1",
+    "postCode": "4226",
+    "latitude": 46.0477897,
+    "longitude": 14.1098848
+  },
+  {
+    "id": "126",
+    "name": "Žirovnica",
+    "address": "Žirovnica 4",
+    "postCode": "4274",
+    "latitude": 46.404059,
+    "longitude": 14.1358361
+  }
+]

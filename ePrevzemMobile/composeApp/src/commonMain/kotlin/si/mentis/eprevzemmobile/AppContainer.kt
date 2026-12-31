@@ -21,9 +21,10 @@ import si.mentis.eprevzemmobile.data.identity.HttpIdentityVerificationRepository
 import si.mentis.eprevzemmobile.data.identity.IdentityVerificationRepository
 import si.mentis.eprevzemmobile.data.registration.HttpRegistrationRepository
 import si.mentis.eprevzemmobile.data.registration.RegistrationRepository
-import si.mentis.eprevzemmobile.data.route.FakeLocationRepository
-import si.mentis.eprevzemmobile.data.route.FakeRoadGeometryRepository
-import si.mentis.eprevzemmobile.data.route.FakeRouteOptimizer
+import si.mentis.eprevzemmobile.data.route.GeneticRouteOptimizer
+import si.mentis.eprevzemmobile.data.route.HttpRoadGeometryRepository
+import si.mentis.eprevzemmobile.data.route.LocalLocationRepository
+import si.mentis.eprevzemmobile.data.route.LocalRouteMatrixSource
 import si.mentis.eprevzemmobile.data.route.LocationRepository
 import si.mentis.eprevzemmobile.data.route.RoadGeometryRepository
 import si.mentis.eprevzemmobile.data.route.RouteOptimizer
@@ -54,7 +55,8 @@ object AppContainer {
     val insertionRepository: InsertionRepository = HttpInsertionRepository(apiClient)
     val identityVerificationRepository: IdentityVerificationRepository =
         HttpIdentityVerificationRepository(apiClient)
-    val routeOptimizer: RouteOptimizer = FakeRouteOptimizer()
-    val locationRepository: LocationRepository = FakeLocationRepository()
-    val roadGeometryRepository: RoadGeometryRepository = FakeRoadGeometryRepository()
+    val locationRepository: LocationRepository = LocalLocationRepository()
+    val routeOptimizer: RouteOptimizer = GeneticRouteOptimizer(LocalRouteMatrixSource(locationRepository))
+    val roadGeometryRepository: RoadGeometryRepository =
+        HttpRoadGeometryRepository(ApiClient(baseUrl = "https://router.project-osrm.org"))
 }
