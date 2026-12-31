@@ -26,4 +26,4 @@ jobs:
         if: steps.changes.outputs.mobile == 'true'
       - if: steps.changes.outputs.mobile == 'true'
         working-directory: ePrevzemMobile
-        run: ./gradlew :composeApp:compileCommonMainKotlinMetadata :composeApp:testDebugUnitTest
+        run: ./gradlew :composeApp:compileCommonMainKotlinMetadata :composeApp:testDebugUnitTest :tsp:jvmTest

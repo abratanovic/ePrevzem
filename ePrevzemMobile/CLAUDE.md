@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Kotlin Multiplatform / Compose Multiplatform mobile app (`si.mentis.eprevzemmobile`) targeting Android and iOS (arm64 + simulator-arm64). Single module: `composeApp`. iOS is wired up via a Kotlin framework consumed by `iosApp/iosApp.xcodeproj`.
+Kotlin Multiplatform / Compose Multiplatform mobile app (`si.mentis.eprevzemmobile`) targeting Android and iOS (arm64 + simulator-arm64). Two modules: `composeApp` (the app) and `tsp` (genetic algorithm for the travelling salesman problem; no Android or Compose dependencies, runs on a computer). iOS is wired up via a Kotlin framework consumed by `iosApp/iosApp.xcodeproj`.
 
 The app is `ePrevzem` — a Slovenian "secure document pickup from smart lockers" client. UI strings are Slovenian; document everything else in English.
 
@@ -24,6 +24,10 @@ Run from repo root. Use `gradlew.bat` on Windows shells where `./gradlew` fails.
 ./gradlew :composeApp:allTests                       # all targets
 ./gradlew :composeApp:testDebugUnitTest              # android only
 ./gradlew :composeApp:testDebugUnitTest --tests "FQCN.testName"
+
+# tsp module
+./gradlew :tsp:jvmTest                              # tests
+./gradlew :tsp:runJvm                               # run on a benchmark problem
 
 # iOS framework (consumed by Xcode project in iosApp/)
 ./gradlew :composeApp:linkDebugFrameworkIosSimulatorArm64
