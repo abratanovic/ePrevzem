@@ -1,0 +1,127 @@
+id,city,address,post_code,search_city
+1,Ajdovščina,Goriška cesta 24,5270,Ajdovščina
+2,Benedikt,Čolnikov trg 9,2234,Benedikt
+3,Bled,Ljubljanska cesta 10,4260,Bled
+4,Bohinjska Bistrica,Trg svobode 2 C,4264,Bohinjska Bistrica
+5,Borovnica,Molkov trg 12,1353,Borovnica
+6,Bresternica,Obrobna ulica 1,2354,Bresternica
+7,Brezovica pri Ljubljani,Podpeška cesta 20,1351,Brezovica pri Ljubljani
+8,Brežice,Ulica stare pravde 34,8250,Brežice
+9,Celje,Krekov trg 9,3101,Celje
+10,Črenšovci,Ulica Prekmurske čete 14,9232,Črenšovci
+11,Črna na Koroškem,Center 16,2393,Črna na Koroškem
+12,Črnomelj,Kolodvorska cesta 30 A,8340,Črnomelj
+13,Dob,Krtina 144,1233,Krtina
+14,Dobova,Ulica bratov Gerjovičev 52,8257,Dobova
+15,Dravograd,Trg 4. julija 1,2370,Dravograd
+16,Gorišnica,Gorišnica 79,2272,Gorišnica
+17,Gornja Radgona,Cesta na Stadion 1,9250,Gornja Radgona
+18,Gornji Grad,Podsmrečje 20,3342,Gornji Grad
+19,Gornji Grad,Attemsov trg 8,3342,Gornji Grad
+20,Grosuplje,Partizanska cesta 7,1290,Grosuplje
+21,Idrija,Vodnikova ulica 1,5280,Idrija
+22,Ivančna Gorica,Ploščad Osvobodilne fronte 4,1295,Ivančna Gorica
+23,Ivanjkovci,Ivanjkovci 9 B,2259,Ivanjkovci
+24,Izola/Isola,Cankarjev drevored 1,6310,Izola/Isola
+25,Jesenice,Cesta Cirila Tavčarja 8,4271,Jesenice
+26,Jesenice na Dolenjskem,Jesenice 9,8261,Jesenice na Dolenjskem
+27,Kamnica,Cesta v Rošpoh 18,2351,Kamnica
+28,Kamnik,Ljubljanska cesta 14 A,1241,Kamnik
+29,Kidričevo,Kopališka ulica 2,2325,Kidričevo
+30,Kobilje,Kobilje 30,9227,Kobilje
+31,Kočevje,Ljubljanska cesta 23,1330,Kočevje
+32,Komenda,Glavarjeva cesta 39,1218,Komenda
+33,Koper,Kolodvorska cesta 9,6104,Koper
+34,Kranj,Dražgoška ulica 8,4101,Kranj
+35,Kranj,Škofjeloška cesta 17,4103,Kranj
+36,Kranj,Jezerska cesta 41,4104,Kranj
+37,Kranj,Ulica Lojzeta Hrovata 2,4105,Kranj
+38,Kranjska Gora,Borovška cesta 92,4280,Kranjska Gora
+39,Krško,Trg Matije Gubca 1,8271,Krško
+40,Lenart v Slovenskih goricah,Partizanska cesta 3,2230,Lenart v Slovenskih goricah
+41,Lendava/Lendva,Trg ljudske pravice 7,9220,Lendava/Lendva
+42,Lesce,Alpska cesta 37 B,4248,Lesce
+43,Ljubljana,Poljanski nasip 30,1104,Ljubljana
+44,Ljubljana,Pražakova ulica 3,1106,Ljubljana
+45,Ljubljana,Zaloška cesta 57,1110,Ljubljana
+46,Ljubljana,Dunajska cesta 141,1113,Ljubljana
+47,Ljubljana,Riharjeva ulica 38,1115,Ljubljana
+48,Ljubljana,Vodnikova cesta 235,1117,Ljubljana
+49,Ljubljana,Resljeva cesta 14,1124,Ljubljana
+50,Ljubljana,Letališka cesta 12,1122,Ljubljana
+51,Ljubljana,Tacenska cesta 94,1133,Ljubljana
+52,Ljubljana,Hrvaška ulica 8,1122,Ljubljana
+53,Ljubljana,Ob železnici 22,1110,Ljubljana
+54,Ljubljana,Hranilniška ulica 1,1116,Ljubljana
+55,Ljubljana,Dunajska cesta 145,1113,Ljubljana
+56,Ljubljana,Litijska cesta 140,1119,Ljubljana
+57,Ljubljana,Tehnološki park 22a,1125,Ljubljana
+58,Ljubljana,Tržaška cesta 89,1111,Ljubljana
+59,Ljubljana,Cesta dveh cesarjev 73,1123,Ljubljana
+60,Ljubljana,Cesta dveh cesarjev 71,1123,Ljubljana
+61,Ljubljana - Črnuče,Dunajska cesta 361,1231,Ljubljana - Črnuče
+62,Ljubljana - Polje,Zadobrovška cesta 14,1260,Ljubljana - Polje
+63,Ljubljana - Šentvid,Prušnikova ulica 2,1210,Ljubljana - Šentvid
+64,Makole,Makole 37,2321,Makole
+65,Malečnik,Malečnik 56,2229,Malečnik
+66,Maribor,Dominkuševa ulica 4,2116,Maribor
+67,Maribor,Istrska ulica 49,2104,Maribor
+68,Maribor,Gosposvetska cesta 83,2101,Maribor
+69,Maribor,Gosposvetska cesta 84,2101,Maribor
+70,Maribor,Pohorska ulica 21a,2115,Maribor
+71,Maribor,Prvomajska ulica 35,2105,Maribor
+72,Maribor,Radvanjska cesta 63,2103,Maribor
+73,Maribor,Razlagova ulica 3,2116,Maribor
+74,Maribor,Šarhova ulica 53,2106,Maribor
+75,Maribor,Šarhova ulica 59 A,2106,Maribor
+76,Maribor,Tyrševa ulica 23,2101,Maribor
+77,Maribor,Ulica heroja Šlandra 15,2116,Maribor
+78,Mengeš,Trdinov trg 8 A,1234,Mengeš
+79,Metlika,Naselje Borisa Kidriča 2,8330,Metlika
+80,Mirna,Cesta na Fužine 3,8233,Mirna
+81,Moravče,Vegova ulica 1,1251,Moravče
+82,Mozirje,Savinjska cesta 3,3330,Mozirje
+83,Murska Sobota,Trg Zmage 6,9101,Murska Sobota
+84,Murska Sobota,Ulica Štefana Kovača 43,9101,Murska Sobota
+85,Muta,Glavni trg 31,2366,Muta
+86,Naklo,Glavna cesta 24,4202,Naklo
+87,Nova Gorica,Kidričeva ulica 19,5101,Nova Gorica
+88,Nova Gorica,Industrijska cesta 9,5102,Nova Gorica
+89,Novo mesto,Ulica Slavka Gruma 7,8102,Novo mesto
+90,Novo mesto,Novi trg 7,8105,Novo mesto
+91,Ormož,Poštna ulica 2,2270,Ormož
+92,Petrovci,Gornji Petrovci 40 E,9203,9203 Petrovci
+93,Polzela,Malteška cesta 38,3313,Polzela
+94,Postojna,Ulica 1. maja 2 A,6230,Postojna
+95,Preddvor,Šiška 1,4205,Preddvor
+96,Prevalje,Trg 32 A,2391,Prevalje
+97,Ptuj,Mariborska Cesta 19,2251,Ptuj
+98,Rače,Ljubljanska cesta 14,2327,Rače
+99,Radenci,Panonska cesta 5,9252,Radenci
+100,Ravne na Koroškem,Trg svobode 19,2390,Ravne na Koroškem
+101,Ribnica,Kolodvorska ulica 2,1310,Ribnica
+102,Selnica ob Dravi,Slovenski trg 4,2352,Selnica ob Dravi
+103,Sevnica,Trg svobode 9,8290,Sevnica
+104,Sežana,Partizanska cesta 48 A,6210,Sežana
+105,Slovenj Gradec,Kidričeva ulica 3a,2380,Slovenj Gradec
+106,Spodnji Duplek,Cesta k Dravi 5,2241,Spodnji Duplek
+107,Šempeter pri Gorici,Vrtojbenska cesta 19 C,5290,Šempeter pri Gorici
+108,Šenčur,Gasilska cesta 2 A,4208,Šenčur
+109,Šentjernej,Prvomajska cesta 3,8310,Šentjernej
+110,Šentjur,Mestni trg 5a,3230,Šentjur
+111,Škofja Loka,Kapucinski trg 14,4221,Škofja Loka
+112,Šmarje pri Jelšah,Aškerčev trg 26,3240,Šmarje pri Jelšah
+113,Tolmin,Trg maršala Tita 10,5220,Tolmin
+114,Trbovlje,Trg revolucije 27,1420,Trbovlje
+115,Trbovlje,Trg Franca Fakina 4,1422,Trbovlje
+116,Trebnje,Goliev trg 11,8210,Trebnje
+117,Tržič,Predilniška cesta 10,4290,Tržič
+118,Velenje,Kidričeva cesta 2a,3320,Velenje
+119,Vrhnika,Poštna ulica 2,1360,Vrhnika
+120,Vrhnika,Tržaška cesta 32,1360,Vrhnika
+121,Zagorje ob Savi,Cesta zmage 28,1410,Zagorje ob Savi
+122,Zgornja Polskava,Mariborska ulica 26,2314,Zgornja Polskava
+123,Žalec,Ulica heroja Staneta 1,3310,Žalec
+124,Železniki,Na Kresu 1,4228,Železniki
+125,Žiri,Trg svobode 1,4226,Žiri
+126,Žirovnica,Žirovnica 4,4274,Žirovnica
