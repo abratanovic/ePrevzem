@@ -14,7 +14,7 @@ data class RouteLocation(
 /** What the search minimises. */
 enum class RouteGoal { Distance, Time }
 
-/** Genetic algorithm settings. Defaults gave the best results for the bundled lockers overall; see tsp/results/tuning. */
+/** Genetic algorithm settings. Defaults gave the best results for the bundled lockers overall; see results/tuning in the repository root. */
 data class RouteSettings(
     val populationSize: Int = 50,
     val crossoverProbability: Double = 0.8,
