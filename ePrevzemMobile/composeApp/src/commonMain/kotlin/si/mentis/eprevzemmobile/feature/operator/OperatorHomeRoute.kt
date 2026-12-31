@@ -17,13 +17,15 @@ import si.mentis.eprevzemmobile.feature.profile.ProfileContent
 fun OperatorHomeRoute(
     user: AppUser.Employee,
     onScanQrClicked: () -> Unit,
+    routeContent: @Composable () -> Unit,
+    initialTab: OperatorTab = OperatorTab.Pickups,
     onAddAccount: () -> Unit = {},
     onSwitchAccount: (String) -> Unit = {},
     onUserUpdated: (AppUser) -> Unit = {},
     dashboardRepository: DashboardRepository = AppContainer.dashboardRepository,
     modifier: Modifier = Modifier,
 ) {
-    var state by remember { mutableStateOf(OperatorHomeState(userName = user.fullName)) }
+    var state by remember { mutableStateOf(OperatorHomeState(userName = user.fullName, activeTab = initialTab)) }
 
     LaunchedEffect(user.id) {
         dashboardRepository.getStats()?.let { stats ->
@@ -38,6 +40,7 @@ fun OperatorHomeRoute(
     OperatorHomeScreen(
         state = state,
         modifier = modifier,
+        routeContent = routeContent,
         historyContent = { HistoryContent(user = user) },
         profileContent = {
             ProfileContent(

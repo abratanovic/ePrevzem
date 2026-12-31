@@ -13,6 +13,8 @@ import eprevzemmobile.composeapp.generated.resources.ic_back
 import eprevzemmobile.composeapp.generated.resources.ic_biometric
 import eprevzemmobile.composeapp.generated.resources.ic_blocked
 import eprevzemmobile.composeapp.generated.resources.ic_check
+import eprevzemmobile.composeapp.generated.resources.ic_checkmark
+import eprevzemmobile.composeapp.generated.resources.ic_chevron_down
 import eprevzemmobile.composeapp.generated.resources.ic_clock
 import eprevzemmobile.composeapp.generated.resources.ic_close
 import eprevzemmobile.composeapp.generated.resources.ic_docs
@@ -32,6 +34,8 @@ import eprevzemmobile.composeapp.generated.resources.ic_organization
 import eprevzemmobile.composeapp.generated.resources.ic_profile
 import eprevzemmobile.composeapp.generated.resources.ic_qrcode
 import eprevzemmobile.composeapp.generated.resources.ic_refresh
+import eprevzemmobile.composeapp.generated.resources.ic_route
+import eprevzemmobile.composeapp.generated.resources.ic_search
 import eprevzemmobile.composeapp.generated.resources.ic_settings
 import eprevzemmobile.composeapp.generated.resources.ic_share
 import eprevzemmobile.composeapp.generated.resources.ic_unfold_more
@@ -90,6 +94,10 @@ object EPrevzemIcons {
     @Composable fun key(): Painter = painterResource(Res.drawable.ic_key)
     @Composable fun visibility(): Painter = painterResource(Res.drawable.ic_visibility)
     @Composable fun visibilityOff(): Painter = painterResource(Res.drawable.ic_visibility_off)
+    @Composable fun checkmark(): Painter = painterResource(Res.drawable.ic_checkmark)
+    @Composable fun chevronDown(): Painter = painterResource(Res.drawable.ic_chevron_down)
+    @Composable fun route(): Painter = painterResource(Res.drawable.ic_route)
+    @Composable fun search(): Painter = painterResource(Res.drawable.ic_search)
     @Composable fun fullscreen(): Painter = painterResource(Res.drawable.ic_fullscreen)
 }
 

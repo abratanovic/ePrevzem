@@ -55,12 +55,25 @@ class GeneticRouteOptimizer(
             totalDurationSeconds = durations.length(tour),
         )
 
+        val problem = if (goal == RouteGoal.Distance) distances else durations
+        var reportedPercent = 0
+        fun reportProgress() {
+            val percent = (problem.numberOfEvaluations * 100L / maxEvaluations).toInt()
+            if (percent > reportedPercent) {
+                reportedPercent = percent
+                trySend(RouteUpdate.Progress(percent))
+            }
+        }
+
         val algorithm = GA(settings.populationSize, settings.crossoverProbability, settings.mutationProbability)
         val best = searchLock.withLock {
             if (seed != null) RandomUtils.setSeed(seed) else RandomUtils.setSeedFromTime()
             algorithm.execute(
-                problem = if (goal == RouteGoal.Distance) distances else durations,
-                ensureActive = { ensureActive() },
+                problem = problem,
+                ensureActive = {
+                    ensureActive()
+                    reportProgress()
+                },
                 // Never fails to send, because the buffer is unlimited.
                 onImprovement = { tour, _ -> trySend(RouteUpdate.Improved(routeOf(tour))) },
             )
