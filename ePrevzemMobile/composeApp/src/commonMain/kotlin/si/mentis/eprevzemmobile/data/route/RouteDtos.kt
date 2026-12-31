@@ -12,6 +12,16 @@ data class LocationDto(
     val longitude: Double,
 )
 
+/** A pickup station of the organization; [name] is its serial number. */
+@Serializable
+data class StationDto(
+    val name: String,
+    val address: String,
+    val city: String,
+    val latitude: Double,
+    val longitude: Double,
+)
+
 @Serializable
 data class OsrmResponseDto(val routes: List<OsrmRouteDto>)
 
