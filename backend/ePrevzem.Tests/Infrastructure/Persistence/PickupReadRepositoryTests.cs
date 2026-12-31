@@ -1,3 +1,4 @@
+using ePrevzem.Application.Pickups.Dtos;
 using ePrevzem.Domain.Identity;
 using ePrevzem.Domain.Lockers;
 using ePrevzem.Domain.Organizations;
@@ -195,6 +196,37 @@ public class PickupReadRepositoryTests
 
         all.Should().ContainSingle();
         all[0].Reference.Should().Be("EP-2026-000123");
+    }
+
+    [Fact]
+    public async Task Station_options_include_city_and_coordinates_of_own_active_stations_only()
+    {
+        await using var db = CreateContext();
+        var orgId = OrganizationId.New();
+        var own = PickupStation.Create(PickupStationId.New(), "D4M-001", Now);
+        var released = PickupStation.Create(PickupStationId.New(), "D4M-002", Now);
+        var foreign = PickupStation.Create(PickupStationId.New(), "D4M-003", Now);
+        // One per claim, because EF does not share an owned object between rows.
+        Location NewLocation() => Location.Create(45.887373m, 13.903023m, "Goriška cesta", "24", "5270", "Ajdovščina");
+        var releasedClaim = StationClaim.Claim(StationClaimId.New(), released.Id, orgId, NewLocation(), Now);
+        releasedClaim.Release(Now.AddDays(1));
+
+        db.PickupStations.AddRange(own, released, foreign);
+        db.StationClaims.AddRange(
+            StationClaim.Claim(StationClaimId.New(), own.Id, orgId, NewLocation(), Now),
+            releasedClaim,
+            StationClaim.Claim(StationClaimId.New(), foreign.Id, OrganizationId.New(), NewLocation(), Now));
+        await db.SaveChangesAsync();
+
+        var options = await new PickupReadRepository(db).GetStationOptionsAsync(orgId);
+
+        options.Should().Equal(new PickupStationOptionResponse(
+            own.Id.Value,
+            "D4M-001",
+            "Goriška cesta 24, 5270 Ajdovščina",
+            "Ajdovščina",
+            45.887373m,
+            13.903023m));
     }
 
     private static EPrevzemDbContext CreateContext()

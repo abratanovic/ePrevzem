@@ -2,7 +2,13 @@ namespace ePrevzem.Application.Pickups.Dtos;
 
 public sealed record PickupRecipientResponse(Guid Id, string FirstName, string LastName);
 
-public sealed record PickupStationOptionResponse(Guid Id, string Name, string Address);
+public sealed record PickupStationOptionResponse(
+    Guid Id,
+    string Name,
+    string Address,
+    string City,
+    decimal Latitude,
+    decimal Longitude);
 
 public sealed record PickupResponse(
     Guid Id,
