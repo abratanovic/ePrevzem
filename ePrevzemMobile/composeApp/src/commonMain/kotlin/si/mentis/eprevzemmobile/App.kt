@@ -30,6 +30,7 @@ import si.mentis.eprevzemmobile.feature.delegation.DelegatePersonRoute
 import si.mentis.eprevzemmobile.feature.login.LoginRoute
 import si.mentis.eprevzemmobile.feature.onboarding.WelcomeRoute
 import si.mentis.eprevzemmobile.feature.operator.OperatorHomeRoute
+import si.mentis.eprevzemmobile.feature.operator.OperatorTab
 import si.mentis.eprevzemmobile.feature.pickups.ActivePickupsRoute
 import si.mentis.eprevzemmobile.feature.pickups.PickupConfirmedRoute
 import si.mentis.eprevzemmobile.feature.pickups.PickupDetailsRoute
@@ -39,6 +40,10 @@ import si.mentis.eprevzemmobile.feature.documentprovision.DocumentTypeSelectionR
 import si.mentis.eprevzemmobile.feature.registration.code.RegistrationCodeRoute
 import si.mentis.eprevzemmobile.feature.registration.confirm.ConfirmAccountRoute
 import si.mentis.eprevzemmobile.feature.operator.insertion.InsertionRoute
+import si.mentis.eprevzemmobile.feature.route.RouteMapRoute
+import si.mentis.eprevzemmobile.feature.route.RoutePlanRoute
+import si.mentis.eprevzemmobile.feature.route.RoutePlanState
+import si.mentis.eprevzemmobile.feature.route.RouteRequest
 import si.mentis.eprevzemmobile.feature.unlock.UnlockRoute
 
 private sealed interface AppDestination {
@@ -51,7 +56,8 @@ private sealed interface AppDestination {
     data class DocumentCapture(val variant: String) : AppDestination
     data class ConfirmAccount(val validatedCode: String, val documentEmso: String? = null) : AppDestination
     data object ActivePickups : AppDestination
-    data object OperatorHome : AppDestination
+    data class OperatorHome(val tab: OperatorTab = OperatorTab.Pickups) : AppDestination
+    data class RouteMap(val request: RouteRequest) : AppDestination
     data object OperatorInsertion : AppDestination
     data class PickupDetails(val pickupId: String, val unlockedAt: String? = null) : AppDestination
     data class Unlock(val pickupId: String, val lockerNumber: String) : AppDestination
@@ -69,7 +75,8 @@ private val AppDestination.depth: Int get() = when (this) {
     is AppDestination.DocumentCapture -> 2
     is AppDestination.ConfirmAccount -> 2
     AppDestination.ActivePickups -> 3
-    AppDestination.OperatorHome -> 3
+    is AppDestination.OperatorHome -> 3
+    is AppDestination.RouteMap -> 4
     AppDestination.OperatorInsertion -> 4
     is AppDestination.PickupDetails -> 4
     is AppDestination.Unlock -> 5
@@ -86,6 +93,10 @@ fun App() {
         val session by AppContainer.sessionStore.session.collectAsState()
         var destination: AppDestination by remember { mutableStateOf(AppDestination.Loading) }
         var confirmedDetails: PickupDetails? by remember { mutableStateOf(null) }
+        // Kept here, so that the selection survives a visit to the map.
+        var routePlan by remember((session as? AuthSession.Authenticated)?.user?.id) {
+            mutableStateOf(RoutePlanState())
+        }
         val scope = rememberCoroutineScope()
         val lifecycleOwner = LocalLifecycleOwner.current
         var backgroundedAt by remember { mutableStateOf<TimeSource.Monotonic.ValueTimeMark?>(null) }
@@ -109,7 +120,7 @@ fun App() {
                     val authedSession = session as AuthSession.Authenticated
                     val target = when (authedSession.user) {
                         is AppUser.RegularUser -> AppDestination.ActivePickups
-                        is AppUser.Employee    -> AppDestination.OperatorHome
+                        is AppUser.Employee    -> AppDestination.OperatorHome()
                     }
                     when (destination) {
                         AppDestination.Loading,
@@ -200,7 +211,7 @@ fun App() {
                         destination = if (current is AuthSession.Authenticated) {
                             when (current.user) {
                                 is AppUser.RegularUser -> AppDestination.ActivePickups
-                                is AppUser.Employee -> AppDestination.OperatorHome
+                                is AppUser.Employee -> AppDestination.OperatorHome()
                             }
                         } else {
                             val profiles = AppContainer.sessionStore.profiles.value
@@ -229,7 +240,7 @@ fun App() {
                         )
                     }
                 }
-                AppDestination.OperatorHome -> {
+                is AppDestination.OperatorHome -> {
                     val authenticated = session as? AuthSession.Authenticated
                     val employee = authenticated?.user as? AppUser.Employee
                     if (employee != null) {
@@ -237,6 +248,14 @@ fun App() {
                             user = employee,
                             onScanQrClicked = {
                                 destination = AppDestination.OperatorInsertion
+                            },
+                            initialTab = dest.tab,
+                            routeContent = {
+                                RoutePlanRoute(
+                                    state = routePlan,
+                                    onStateChange = { change -> routePlan = change(routePlan) },
+                                    onSearch = { request -> destination = AppDestination.RouteMap(request) },
+                                )
                             },
                             onAddAccount = { destination = AppDestination.RegistrationCode },
                             onSwitchAccount = { id -> destination = AppDestination.Login(id) },
@@ -246,9 +265,13 @@ fun App() {
                         )
                     }
                 }
+                is AppDestination.RouteMap -> RouteMapRoute(
+                    request = dest.request,
+                    onBack = { destination = AppDestination.OperatorHome(OperatorTab.Route) },
+                )
                 AppDestination.OperatorInsertion -> InsertionRoute(
-                    onBack = { destination = AppDestination.OperatorHome },
-                    onDone = { destination = AppDestination.OperatorHome },
+                    onBack = { destination = AppDestination.OperatorHome() },
+                    onDone = { destination = AppDestination.OperatorHome() },
                 )
                 is AppDestination.PickupDetails -> PickupDetailsRoute(
                     pickupId = dest.pickupId,

@@ -92,7 +92,7 @@ private class StationMarkerDelegate(
 
 /** Converts a Compose [ImageBitmap] to a screen-scaled [UIImage] via Skia PNG. */
 @OptIn(ExperimentalForeignApi::class)
-private fun ImageBitmap.toUIImage(): UIImage {
+internal fun ImageBitmap.toUIImage(): UIImage {
     val skiaImage = SkiaImage.makeFromBitmap(asSkiaBitmap())
     val pngData = skiaImage.encodeToData(EncodedImageFormat.PNG)
         ?: error("Failed to encode station marker bitmap")

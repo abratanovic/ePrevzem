@@ -60,12 +60,21 @@ class GeneticRouteOptimizerTest {
     fun improvements_only_get_shorter_and_the_last_one_is_the_final_route() = runTest {
         val updates = largeOptimizer().optimize(largeLocations, RouteGoal.Distance).toList()
 
-        val improvements = updates.dropLast(1).map { assertIs<RouteUpdate.Improved>(it).route }
+        val improvements = updates.filterIsInstance<RouteUpdate.Improved>().map { it.route }
         assertTrue(improvements.size > 1)
         improvements.zipWithNext { previous, next ->
             assertTrue(next.totalDistanceMeters < previous.totalDistanceMeters)
         }
         assertEquals(improvements.last(), assertIs<RouteUpdate.Finished>(updates.last()).route)
+    }
+
+    @Test
+    fun progress_only_grows_and_ends_near_the_full_budget() = runTest {
+        val percents = largeOptimizer().optimize(largeLocations, RouteGoal.Distance).toList()
+            .filterIsInstance<RouteUpdate.Progress>().map { it.percent }
+
+        percents.zipWithNext { previous, next -> assertTrue(next > previous) }
+        assertTrue(percents.last() in 95..100)
     }
 
     @Test

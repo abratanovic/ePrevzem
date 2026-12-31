@@ -67,6 +67,9 @@ sealed interface RouteUpdate {
     /** A new best route was found; the search continues. */
     data class Improved(val route: OptimizedRoute) : RouteUpdate
 
+    /** The search has used [percent] (1..100) of its evaluation budget. */
+    data class Progress(val percent: Int) : RouteUpdate
+
     /** The search ended; always the last update of a successful search. */
     data class Finished(val route: OptimizedRoute) : RouteUpdate
 

@@ -36,6 +36,7 @@ import si.mentis.eprevzemmobile.core.designsystem.theme.EPrevzemTheme
 fun OperatorHomeScreen(
     state: OperatorHomeState,
     onEvent: (OperatorHomeEvent) -> Unit,
+    routeContent: @Composable () -> Unit,
     historyContent: @Composable () -> Unit,
     profileContent: @Composable () -> Unit,
     modifier: Modifier = Modifier,
@@ -55,6 +56,12 @@ fun OperatorHomeScreen(
             id = OperatorTab.Pickups.name,
             icon = EPrevzemIcons.inbox(),
             label = "Prevzemi",
+            primary = false,
+        ),
+        EBottomNavItem(
+            id = OperatorTab.Route.name,
+            icon = EPrevzemIcons.route(),
+            label = "Pot",
             primary = false,
         ),
         EBottomNavItem(
@@ -91,6 +98,11 @@ fun OperatorHomeScreen(
             )
         },
     ) {
+        // The locker list scrolls on its own, so it cannot be inside the scrolling EScreen.
+        if (state.activeTab == OperatorTab.Route) {
+            routeContent()
+            return@EScaffold
+        }
         EScreen {
             when (state.activeTab) {
                 OperatorTab.Pickups -> {
@@ -135,6 +147,7 @@ fun OperatorHomeScreen(
                         )
                     }
                 }
+                OperatorTab.Route -> Unit
                 OperatorTab.History -> historyContent()
                 OperatorTab.Profile -> profileContent()
             }

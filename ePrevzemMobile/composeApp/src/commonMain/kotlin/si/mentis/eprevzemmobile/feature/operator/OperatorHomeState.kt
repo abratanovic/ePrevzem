@@ -11,4 +11,4 @@ data class OperatorHomeState(
     val expiredCount: Int = 0,
 )
 
-enum class OperatorTab { Pickups, History, Profile }
+enum class OperatorTab { Pickups, Route, History, Profile }
